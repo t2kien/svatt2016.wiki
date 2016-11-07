@@ -7,13 +7,13 @@ This web is come with alot of server information.
 
 > Someday, SSRF would turn to RCE.
 
-Based on what is displayed on the browser, I guess that url will be checked to filter the correct schema (http), host (not localhost, 127.0.0.1, etc), and data not contain flag string. After filtering, this url is passed to curl to get the content.
+Based on what was displayed on the browser, I guessed that url was checked to filter the correct schema (http), host (not localhost, 127.0.0.1, etc), and data must not contain the "flag" string. After filtering, this url was passed to curl to get the content.
 
 By looking at the source code, there is a flag.php located on the same server but with restrictions: only local can access this file.
 
 So, using ssrf, we will read this file directly via curl. 
 
-after few tries without successful, I take a look at a curl version and found that there is a vulnerability existing in curl 7.4 and has not been fixed until 7.50.3, that is [invalid URL parsing with '#'](https://curl.haxx.se/docs/adv_20161102J.html) 
+after few tries without successful, I took a look at a curl version and found that there has been a vulnerability existing in curl 7.4 and has not been fixed until 7.50.3 yet, that is [invalid URL parsing with '#'](https://curl.haxx.se/docs/adv_20161102J.html) 
 
 The challenge now becomes easier, and the last task is to bypass the filter function. I choose the wildcards to change the way flag.php is checked but curl still understands it.
 Here is my exploit url 
